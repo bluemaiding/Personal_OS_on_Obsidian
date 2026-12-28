@@ -3734,7 +3734,7 @@
 /* 按钮规则要压过 Obsidian 的 .markdown-preview-view button，所以带上元素选择器 */
 .pos-deadline button.pos-deadline-row {
     display: grid;
-    /* 第三列也要能缩，否则长模块名（电子实验II / 线性代数）会把整行顶出容器被裁掉 */
+    /* 第三列也要能缩，否则超长模块名会把整行顶出容器被裁掉 */
     grid-template-columns: auto minmax(0, 1fr) minmax(0, auto);
     align-items: center;
     gap: 7px;

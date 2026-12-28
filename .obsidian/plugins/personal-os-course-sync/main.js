@@ -1405,7 +1405,7 @@ class CourseSyncSettingTab extends PluginSettingTab {
             .setName("知识库路径")
             .setDesc("另一个 Obsidian 库在磁盘上的位置。")
             .addText(text => text
-                .setPlaceholder("D:/Desktop/知识库")
+                .setPlaceholder("D:/Obsidian/你的知识库")
                 .setValue(this.plugin.settings.vaultDir)
                 .onChange(async value => {
                     this.plugin.settings.vaultDir = value;
