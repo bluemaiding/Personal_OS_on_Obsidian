@@ -1,0 +1,11 @@
+{
+  "accentColor": "",
+  "enabledCssSnippets": [
+    "dashboard",
+    "Warm Rainbow Dark",
+    "Warm Dark Schedule"
+  ],
+  "cssTheme": "Primary",
+  "theme": "moonstone",
+  "showRibbon": true
+}

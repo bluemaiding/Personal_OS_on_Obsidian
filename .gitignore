@@ -1,0 +1,59 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Obsidian per-device state and cache (workspace layout is machine-local)
+.obsidian/cache/
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/graph.json
+
+# Third-party plugin installs: ship settings only, install code from community store.
+# First-party plugins (personal-os-*) ship in full.
+.obsidian/plugins/*
+!.obsidian/plugins/dataview/
+!.obsidian/plugins/personal-os-sidebar-calendar/
+!.obsidian/plugins/personal-os-course-sync/
+.obsidian/plugins/dataview/*
+!.obsidian/plugins/dataview/data.json
+# course-sync data.json holds per-device import/capture state and local paths
+.obsidian/plugins/personal-os-course-sync/data.json
+*.bak-rename-*
+
+# Obsidian trash and recovery artifacts
+.trash/
+*.bak
+*.tmp
+*.log
+*.crdownload
+*.swp
+*~
+
+# Package-manager and build caches
+node_modules/
+.npm-cache/
+
+# Local private working areas
+_Private/
+_private/
+
+# Personal content: task month files and raw reading/daily data stay out of the
+# published system. Placeholders and starter examples remain so a fresh clone
+# still opens with a working skeleton.
+01 Tasks/*
+!01 Tasks/.gitkeep
+02 Modules/_Shared/Daily/*
+!02 Modules/_Shared/Daily/README.md
+02 Modules/reading/Highlights/*
+!02 Modules/reading/Highlights/README.md
+02 Modules/reading/WeRead Raw/*
+!02 Modules/reading/WeRead Raw/README.md
+
+# Empty scratch files left by the editor
+未命名.canvas
+2026-10-21.md
+
+# Stray QA logs (the acceptance harness lives outside the vault)
+live-test-log-*.txt

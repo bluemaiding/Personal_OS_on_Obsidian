@@ -1,0 +1,9 @@
+{
+  "id": "personal-os-sidebar-calendar",
+  "name": "Personal OS Sidebar Calendar",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Compact Personal OS calendar view for the left sidebar.",
+  "author": "Personal OS",
+  "isDesktopOnly": false
+}

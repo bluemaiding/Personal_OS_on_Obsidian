@@ -1,0 +1,577 @@
+/*
+ * Paper Light —— 米黄纸 + 朱红点缀的浅色阅读主题
+ * 取色与排版来自 D:\Desktop\知识库\90 归档\杂项\example.html
+ * 只在 Obsidian「浅色」主题下生效；深色（现在的蓝黑）完全不动。
+ * 字体全部用本机已装的：Times New Roman（西文）+ Noto Serif SC 思源宋体（中文）+ Cascadia Mono（等宽）
+ */
+
+body.theme-light {
+    /* ── 纸质调色板（来自 example.html 的 :root）── */
+    --paper-ink: #1a1612;
+    --paper-ink-soft: #3a342d;
+    --paper-bg: #f5f0e6;
+    --paper-bg-top: #faf6ec;
+    --paper-warm: #ede5d3;
+    --paper-rule: #c9bfa8;
+    --paper-accent: #a8331c;
+    --paper-accent-soft: #c4593c;
+    --paper-gold: #b08840;
+    --paper-highlight: #f4e8a8;
+
+    /* ── 工作台专用：米黄纸 + 浅绿活力（阅读页的朱红点缀一律不动）──
+       #6f9c2c 只用于图形/描边/大字（纸底 3.0:1），文字一律走 deep/ink 档 */
+    --paper-green: #6f9c2c;
+    --paper-green-bright: #9ecb52;
+    --paper-green-deep: #4e7a1c;
+    --paper-green-ink: #3f6415;
+    --paper-green-soft: rgba(111, 156, 44, .12);
+    --paper-green-line: rgba(111, 156, 44, .42);
+
+    /* ── Obsidian 外壳 ── */
+    --background-primary: var(--paper-bg);
+    --background-primary-alt: var(--paper-bg-top);
+    --background-secondary: var(--paper-warm);
+    --background-secondary-alt: #e6dcc6;
+    --background-modifier-box-shadow: rgba(26, 22, 18, .06);
+    --background-modifier-border: var(--paper-rule);
+    --background-modifier-border-hover: #b3a689;
+    --background-modifier-border-focus: var(--paper-accent-soft);
+    --background-modifier-form-field: rgba(255, 255, 255, .45);
+    --background-modifier-hover: rgba(176, 136, 64, .10);
+    --background-modifier-active-hover: rgba(176, 136, 64, .16);
+    --divider-color: var(--paper-rule);
+    --icon-color: #6b6153;
+    --icon-color-hover: var(--paper-accent);
+    --icon-color-active: var(--paper-accent);
+
+    /* ── 文字 ── */
+    --text-normal: var(--paper-ink);
+    --text-muted: #6b6153;
+    --text-faint: #9a8f7c;
+    --text-title: var(--paper-ink);
+    --text-accent: var(--paper-accent);
+    --text-accent-hover: var(--paper-accent-soft);
+    --text-selection: rgba(244, 232, 168, .85);
+    --text-on-accent: #f8f3e8;
+    --text-error: var(--paper-accent);
+    --nav-item-color: var(--paper-ink-soft);
+    --nav-item-color-hover: var(--paper-accent);
+    --nav-item-background-hover: rgba(176, 136, 64, .10);
+    --nav-item-color-active: var(--paper-accent);
+
+    /* ── 控件 ── */
+    --interactive-accent: var(--paper-accent);
+    --interactive-accent-hover: var(--paper-accent-soft);
+    --interactive-hover: rgba(176, 136, 64, .12);
+    --interactive-normal: var(--paper-warm);
+    --interactive-success: #4a6b3c;
+    --switch-color: var(--paper-accent);
+
+    /* ── 排版 ── */
+    --font-text: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', '华文中宋', '宋体', serif;
+    --font-interface: 'Times New Roman', 'Noto Serif SC', '华文中宋', '宋体', serif;
+    --font-monospace: 'Cascadia Mono', 'Cascadia Code', 'Consolas', 'JetBrains Mono', monospace;
+    --font-text-size: 17px;
+    --line-height-normal: 1.8;
+    --file-line-width: 52rem;
+    --heading-spacing: 1.6em;
+    --h1-size: 1.9em;
+    --h2-size: 1.4em;
+    --h3-size: 1.15em;
+    --h1-color: var(--paper-ink);
+    --h2-color: var(--paper-ink);
+    --h3-color: var(--paper-ink-soft);
+    --h4-color: var(--paper-ink-soft);
+    --h5-color: var(--paper-ink-soft);
+    --h6-color: var(--paper-muted, #6b6153);
+    --link-color: var(--paper-accent);
+    --link-color-hover: var(--paper-accent-soft);
+    --link-external-color: var(--paper-gold);
+    --link-unresolved-color: #b9a98c;
+    --blockquote-border-color: var(--paper-accent);
+    --blockquote-border-thickness: 4px;
+    --blockquote-color: var(--paper-ink-soft);
+    --hr-color: var(--paper-rule);
+    --code-background: rgba(237, 229, 211, .7);
+    --code-normal: var(--paper-ink-soft);
+    --code-comment: #8a7f6b;
+    --code-function: var(--paper-accent);
+    --code-value: var(--paper-gold);
+    --checkbox-color: var(--paper-accent);
+    --checkbox-background-color: transparent;
+    --callout-border-opacity: .55;
+}
+
+/* ── 纸张本身：两层暖色光晕，像例子里的 body ── */
+body.theme-light {
+    background: var(--paper-bg);
+    background-image:
+        radial-gradient(ellipse at top left, rgba(176, 136, 64, .05) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom right, rgba(168, 51, 28, .04) 0%, transparent 50%);
+}
+body.theme-light .app-container,
+body.theme-light .workspace,
+body.theme-light .workspace-leaf,
+body.theme-light .workspace-leaf-content,
+body.theme-light .workspace-split.mod-root .workspace-leaf-content .view-content {
+    background: transparent;
+}
+body.theme-light .workspace-drawer,
+body.theme-light .workspace-tabs,
+body.theme-light .workspace-tab-header-container,
+body.theme-light .side-dock-ribbon,
+body.theme-light .nav-files-container {
+    background: rgba(237, 229, 211, .45);
+}
+
+/* ── 正文排版 ── */
+body.theme-light .markdown-source-view.mod-cm6 .cm-content,
+body.theme-light .markdown-rendered,
+body.theme-light .inline-title {
+    font-family: var(--font-text);
+}
+body.theme-light .markdown-rendered p,
+body.theme-light .cm-paragraph {
+    margin-bottom: 14px;
+}
+body.theme-light .markdown-rendered h1,
+body.theme-light .markdown-rendered h2,
+body.theme-light .markdown-rendered h3 {
+    letter-spacing: .03em;
+    font-weight: 600;
+}
+/* 笔记大标题：下面压一条双线，像例子里的页眉 */
+body.theme-light .inline-title {
+    letter-spacing: .05em;
+    font-weight: 600;
+    padding-bottom: .35em;
+    border-bottom: 3px double var(--paper-rule);
+}
+/* 仪表盘是整页布局，不能被可读行宽挤扁：给它开豁免 */
+body.theme-light .markdown-preview-sizer:has(.personal-dashboard),
+body.theme-light .cm-sizer:has(.personal-dashboard),
+body.theme-light .markdown-preview-view:has(.personal-dashboard) .markdown-preview-sizer {
+    max-width: 100% !important;
+}
+body.theme-light .personal-dashboard .pos-panel {
+    min-width: 0;
+}
+/* 二级标题带细分隔线（例子里的 section-title） */
+body.theme-light .markdown-rendered h2,
+body.theme-light .cm-header-2 {
+    border-bottom: 1px solid var(--paper-rule);
+    padding-bottom: .25em;
+}
+body.theme-light .markdown-rendered h3,
+body.theme-light .cm-header-3 {
+    color: var(--paper-accent);
+}
+body.theme-light .markdown-rendered strong {
+    color: var(--paper-ink);
+    font-weight: 700;
+}
+body.theme-light .markdown-rendered mark,
+body.theme-light .cm-highlight {
+    background: linear-gradient(180deg, transparent 55%, var(--paper-highlight) 55%);
+    color: var(--paper-ink);
+    padding: 0 2px;
+}
+
+/* ── 引用块 / callout = 例子里的"答案框" ── */
+body.theme-light .markdown-rendered blockquote,
+body.theme-light .cm-blockquote {
+    background: linear-gradient(135deg, #faf2dd 0%, #f4e8c5 100%);
+    border-left: 4px solid var(--paper-accent);
+    border-radius: 0 4px 4px 0;
+    padding: 14px 20px;
+    box-shadow: 0 2px 8px rgba(168, 51, 28, .08);
+    color: var(--paper-ink-soft);
+}
+body.theme-light .callout {
+    --callout-color: 168, 51, 28;
+    --callout-background-alpha: .06;
+    background: linear-gradient(135deg, rgba(250, 242, 221, .9) 0%, rgba(244, 232, 197, .9) 100%);
+    border: 1px solid rgba(201, 191, 168, .8);
+    border-left: 4px solid var(--paper-accent);
+    border-radius: 0 4px 4px 0;
+}
+body.theme-light .callout-title {
+    color: var(--paper-accent);
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+body.theme-light .callout-content {
+    color: var(--paper-ink-soft);
+}
+
+/* ── 表格：细框 + 表头米色 + 偶数行淡金 ── */
+body.theme-light .markdown-rendered table,
+body.theme-light .cm-embed-block table {
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, .4);
+    font-size: .95em;
+}
+body.theme-light .markdown-rendered th,
+body.theme-light .markdown-rendered td {
+    border: 1px solid var(--paper-rule);
+    padding: 8px 14px;
+}
+body.theme-light .markdown-rendered th {
+    background: var(--paper-warm);
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+body.theme-light .markdown-rendered tbody tr:nth-child(even) td {
+    background: rgba(176, 136, 64, .05);
+}
+
+/* ── 代码 ── */
+body.theme-light :is(code, pre) {
+    font-family: var(--font-monospace);
+}
+body.theme-light pre {
+    background: rgba(237, 229, 211, .8);
+    border: 1px solid rgba(201, 191, 168, .7);
+    border-radius: 4px;
+}
+body.theme-light :not(pre) > code {
+    background: rgba(237, 229, 211, .85);
+    border: 1px solid rgba(201, 191, 168, .5);
+    border-radius: 3px;
+    padding: 1px 5px;
+}
+
+/* ── 分隔线：双线 ── */
+body.theme-light hr {
+    border: 0;
+    border-top: 1px solid var(--paper-rule);
+    border-bottom: 1px solid var(--paper-rule);
+    height: 4px;
+    opacity: .9;
+}
+
+/* ── 列表与任务 ── */
+body.theme-light .markdown-rendered ul li::marker,
+body.theme-light .markdown-rendered ol li::marker {
+    color: var(--paper-gold);
+}
+body.theme-light input[type="checkbox"] {
+    border: 1.5px solid var(--paper-rule);
+    background: transparent;
+}
+body.theme-light input[type="checkbox"]:checked {
+    background-color: var(--paper-accent);
+    border-color: var(--paper-accent);
+}
+
+/* ── 标签 / 行内小徽记 ── */
+body.theme-light a.tag,
+body.theme-light .cm-tag {
+    background: rgba(176, 136, 64, .12);
+    border: 1px solid rgba(176, 136, 64, .35);
+    color: #7a5c22;
+    border-radius: 999px;
+    padding: 0 8px;
+    font-family: var(--font-text);
+}
+
+/* ── 弹窗 / 搜索面板 / 下拉 ── */
+body.theme-light .modal,
+body.theme-light .prompt,
+body.theme-light .suggestion-container,
+body.theme-light .menu,
+body.theme-light .tooltip {
+    background: var(--paper-bg-top);
+    border: 1px solid var(--paper-rule);
+    box-shadow: 0 12px 40px rgba(26, 22, 18, .14);
+}
+/* tooltip 底色被上面刷成米色后，字色要跟着换，否则白字看不见 */
+body.theme-light .tooltip {
+    color: var(--paper-ink);
+}
+body.theme-light .tooltip .tooltip-arrow {
+    border-bottom-color: var(--paper-bg-top);
+    border-top-color: var(--paper-bg-top);
+}
+body.theme-light .prompt-results .suggestion-item.is-selected,
+body.theme-light .menu-item.selected {
+    background: rgba(176, 136, 64, .12);
+}
+body.theme-light .modal input,
+body.theme-light .prompt-input,
+body.theme-light .setting-item-control input,
+body.theme-light .setting-item-control textarea {
+    background: rgba(255, 255, 255, .5);
+    border-color: var(--paper-rule);
+    color: var(--paper-ink);
+}
+
+/* ── 滚动条 ── */
+body.theme-light ::-webkit-scrollbar-thumb {
+    background: rgba(176, 136, 64, .35);
+    border-radius: 4px;
+}
+body.theme-light ::-webkit-scrollbar-thumb:hover {
+    background: rgba(176, 136, 64, .55);
+}
+
+/* ── Personal OS 工作台：浅色版也换成纸质（深色版不受影响）── */
+body.theme-light .personal-dashboard {
+    --pos-bg: var(--paper-bg);
+    --pos-surface: var(--paper-bg-top);
+    --pos-surface-raised: #fbf7ee;
+    --pos-surface-bright: #fffdf7;
+    --pos-surface-soft: var(--paper-warm);
+    --pos-surface-mid: var(--paper-warm);
+    --pos-surface-pale: #f2ecdd;
+    --pos-surface-tint: rgba(176, 136, 64, .07);
+    --pos-surface-green: rgba(176, 136, 64, .07);
+    --pos-text: var(--paper-ink);
+    --pos-text-deep: var(--paper-ink);
+    --pos-text-soft: var(--paper-ink-soft);
+    --pos-text-secondary: var(--paper-ink-soft);
+    --pos-text-dim: #6b6153;
+    --pos-muted: #6b6153;
+    --pos-muted-2: #8a7f6b;
+    --pos-muted-3: #9a8f7c;
+    --pos-muted-4: #ab9f88;
+    --pos-border: var(--paper-rule);
+    --pos-border-strong: #b3a689;
+    --pos-panel-border: var(--paper-rule);
+    --pos-line-strong: #b3a689;
+    --pos-line-warm: var(--paper-rule);
+    --pos-line-pale: #ded4bd;
+    --pos-line-scroll: rgba(176, 136, 64, .35);
+    --pos-line-scroll-hover: rgba(176, 136, 64, .55);
+    --pos-line-accent: var(--paper-green-line);
+    --pos-line-accent-2: #86ab4f;
+    --pos-primary: var(--paper-green);
+    --pos-primary-bright: var(--paper-green-bright);
+    --pos-primary-dark: var(--paper-green-deep);
+    --pos-primary-deep: var(--paper-green-ink);
+    /* 这个 token 的三处用法都是"浅绿底上的文字"（AI 复盘块 / 状态小药丸 / 课程标签），
+       原来给的 #f8f3e8 近白，深色下能用、浅色下就是白字看不见 → 换成深绿墨（纸底 6.39:1） */
+    --pos-primary-ink: var(--paper-green-ink);
+    --pos-primary-soft: var(--paper-green-soft);
+    --pos-primary-strong: rgba(111, 156, 44, .2);
+    --pos-primary-outline: rgba(111, 156, 44, .45);
+    --pos-accent-soft: #dcecb8;
+    --pos-card: var(--paper-bg-top);
+    --pos-shadow: 0 1px 2px rgba(26, 22, 18, .08), 0 8px 24px rgba(26, 22, 18, .06);
+    --pos-shadow-hover: 0 2px 4px rgba(26, 22, 18, .10), 0 12px 32px rgba(26, 22, 18, .08);
+    --pos-progress-track: rgba(111, 156, 44, .16);
+    --pos-track-mute: rgba(176, 136, 64, .14);
+    --pos-ink-strong: var(--paper-ink);
+    --pos-ink-info: #7a5c22;
+    /* 琥珀警告字在淡警告底上原来只有 3.89，压深到 #755812（5.13）才够正文级 */
+    --pos-ink-warn: #755812;
+    --pos-warn-ink: #755812;
+    --pos-ink-nav-idle: #6b6153;
+    --pos-fill-1: rgba(111, 156, 44, .92);
+    --pos-fill-2: rgba(134, 171, 79, .85);
+    --pos-fill-3: rgba(158, 203, 82, .8);
+    --pos-fill-kpi: rgba(111, 156, 44, .12);
+    --pos-fill-weekly: rgba(111, 156, 44, .10);
+    --pos-fill-direction: rgba(111, 156, 44, .10);
+    --pos-fill-disabled: rgba(176, 136, 64, .18);
+    --pos-fill-review-ok: rgba(93, 138, 43, .14);
+    --pos-fill-review-info: rgba(176, 136, 64, .12);
+    --pos-fill-review-warn: rgba(168, 51, 28, .12);
+    --pos-green-mid: #5d8a2b;
+    --pos-green-line-1: #4e7a1c;
+    --pos-green-line-2: #6f9c2c;
+    --pos-green-fill: rgba(111, 156, 44, .14);
+    --pos-heat-none: #f2eee0;
+    --pos-heat-pending: #e6efcf;
+    --pos-heat-1: rgba(111, 156, 44, .14);
+    --pos-heat-2: rgba(111, 156, 44, .28);
+    --pos-heat-3: rgba(111, 156, 44, .44);
+    --pos-heat-4: rgba(111, 156, 44, .62);
+    --pos-heat-5: rgba(78, 122, 28, .82);
+    --pos-pill-amber: rgba(176, 136, 64, .16);
+    --pos-pill-green: rgba(111, 156, 44, .18);
+    --pos-pill-red: rgba(168, 51, 28, .16);
+    font-family: var(--font-text);
+}
+/* 工作台面板加一圈"内边框"，呼应例子里的 container::before */
+body.theme-light .personal-dashboard .pos-panel {
+    border: 1px solid var(--paper-rule);
+    box-shadow: 0 1px 2px rgba(26, 22, 18, .06), 0 8px 24px rgba(26, 22, 18, .05);
+}
+body.theme-light .personal-dashboard .pos-panel-title {
+    /* 朱红只留给阅读页；工作台标题走浅绿系的深档，纸底上 4.7:1 够正文级 */
+    color: var(--paper-green-deep);
+    letter-spacing: .06em;
+}
+
+/* ── Hero 横幅：米黄纸打底 + 浅绿光晕（只动浅色；朱红留给阅读页）── */
+body.theme-light .pos-hero {
+    color: var(--paper-ink);
+    border-color: rgba(201, 191, 168, .9);
+    background:
+        linear-gradient(90deg, rgba(250, 248, 236, .96), rgba(240, 244, 218, .88), rgba(228, 238, 202, .8)),
+        var(--pos-fill-kpi);
+}
+body.theme-light .pos-main-hero,
+body.theme-light .pos-module-hero {
+    background-image:
+        repeating-linear-gradient(90deg, rgba(111, 156, 44, .09) 0 1px, transparent 1px 44px),
+        repeating-linear-gradient(0deg, rgba(111, 156, 44, .06) 0 1px, transparent 1px 44px),
+        radial-gradient(58% 120% at 88% 8%, rgba(158, 203, 82, .30), transparent 62%),
+        radial-gradient(46% 110% at 12% 96%, rgba(214, 232, 170, .38), transparent 60%),
+        linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .5) 47%, transparent 56%),
+        linear-gradient(105deg, #faf7e9 0%, #f2f5dc 42%, #e5efc6 78%, #f6f7e6 100%);
+}
+body.theme-light .pos-module-title-separator {
+    color: rgba(111, 156, 44, .55);
+}
+body.theme-light .pos-module-title-secondary {
+    color: var(--paper-gold);
+    letter-spacing: .16em;
+    font-variant: small-caps;
+}
+body.theme-light .pos-module-description {
+    color: var(--paper-ink-soft);
+}
+body.theme-light .pos-module-keywords > span {
+    border-color: rgba(176, 136, 64, .4);
+    background: rgba(255, 253, 247, .7);
+    color: #7a5c22;
+}
+body.theme-light .pos-module-hero .pos-kpi,
+body.theme-light .pos-hero .pos-kpi {
+    border: 1px solid rgba(201, 191, 168, .95);
+    background: rgba(255, 253, 247, .82);
+    box-shadow: 0 2px 10px rgba(26, 22, 18, .06);
+}
+/* 引言式的大字标题：像例子里的 h1 */
+body.theme-light .pos-module-title-primary,
+body.theme-light .pos-hero-title {
+    color: var(--paper-ink);
+    letter-spacing: .05em;
+}
+
+/* ── 浅色下把橄榄灰的文字改成墨色系（纸底上对比度才够）── */
+body.theme-light .personal-dashboard {
+    --pos-ink-kpi-label: #5d5347;
+    --pos-ink-legend: #5d5347;
+    --pos-ink-info: #7a5c22;
+    --pos-ink-warn: #755812;
+    --pos-text-mid-1: #6b6153;
+    --pos-text-mid-2: #766c5c;
+    --pos-text-mid-3: #7d7263;
+    --pos-text-ink-1: var(--paper-ink);
+    --pos-text-ink-2: var(--paper-ink);
+    --pos-text-ink-3: var(--paper-ink-soft);
+    --pos-text-ink-4: #5d5347;
+    --pos-text-ink-5: #6b6153;
+    --pos-text-ink-6: #7d7263;
+    /* 原来 muted-3/4 在米黄底上只有 3.65 / 2.95，小字看不清；整体压深一档保住三级灰阶 */
+    --pos-muted-2: #6f6555;
+    --pos-muted-3: #766c5c;
+    --pos-muted-4: #7d7263;
+}
+
+/* ── 代码块：底色提亮 + 语法色改成纸感墨色系（默认那套在米色上对比度不够）── */
+body.theme-light {
+    --code-background: rgba(255, 253, 247, .72);
+    --code-normal: #3a342d;
+    --code-comment: #7a6f5c;
+    --code-function: #8b2f16;
+    --code-keyword: #6f3b8f;
+    --code-tag: #7a5c22;
+    --code-value: #2f5d8a;
+    --code-string: #45683a;
+    --code-important: #a8331c;
+    --code-punctuation: #5d5347;
+    --link-external-color: #7a5c22;
+    --link-external-hover-color: var(--paper-accent);
+}
+body.theme-light :is(pre, code) {
+    color: var(--code-normal);
+}
+body.theme-light pre {
+    background: rgba(255, 253, 247, .8);
+    border: 1px solid rgba(201, 191, 168, .8);
+}
+body.theme-light :not(pre) > code {
+    background: rgba(255, 253, 247, .9);
+    border-color: rgba(201, 191, 168, .6);
+}
+/* 代码高亮 token（Prism）逐个对上纸质色 */
+body.theme-light :is(.token, .cm-token)[class*="comment"],
+body.theme-light .token.comment,
+body.theme-light .token.prolog,
+body.theme-light .token.doctype,
+body.theme-light .token.cdata { color: #7a6f5c; font-style: italic; }
+body.theme-light .token.keyword,
+body.theme-light .token.selector,
+body.theme-light .token.atrule { color: #6f3b8f; }
+body.theme-light .token.string,
+body.theme-light .token.char,
+body.theme-light .token.regex { color: #45683a; }
+body.theme-light .token.number,
+body.theme-light .token.boolean { color: #2f5d8a; }
+body.theme-light .token.function { color: #8b2f16; }
+body.theme-light .token.class-name { color: #8a6a1f; }
+body.theme-light .token.operator,
+body.theme-light .token.entity,
+body.theme-light .token.url,
+body.theme-light .token.variable { color: #5d5347; background: none; }
+body.theme-light .token.punctuation { color: #7d7263; }
+body.theme-light .token.tag,
+body.theme-light .token.builtin { color: #7a5c22; }
+body.theme-light .token.important,
+body.theme-light .token.bold { color: #a8331c; }
+/* 数学公式跟着墨色走 */
+body.theme-light mjx-container,
+body.theme-light .math { color: var(--paper-ink); }
+/* 剩下那枚青色 token（#include 的 #）：把常见角色一并压成墨金 */
+body.theme-light .token.property,
+body.theme-light .token.tag,
+body.theme-light .token.constant,
+body.theme-light .token.symbol,
+body.theme-light .token.deleted,
+body.theme-light .token.macro,
+body.theme-light .token.namespace { color: #7a5c22; }
+
+/* ── 标题分级润色：同一套纸质色里做色相递进（墨→朱→靛→松→琥珀→灰墨）
+      参考小红书上「暖白纸张」那类做法：暖纸深墨打底，标题按色相排下去。
+      每级都算过 WCAG 对比度（纸底 #f5f0e6）：15.8 / 5.9 / 7.7 / 6.0 / 4.6 / 5.3 ── */
+body.theme-light {
+    --h1-color: #1a1612;
+    --h2-color: #a8331c;
+    --h3-color: #2f4b7c;
+    --h4-color: #2c6552;
+    --h5-color: #8f6512;
+    --h6-color: #6b6153;
+}
+body.theme-light :is(.markdown-rendered, .cm-content) :is(h1, .cm-header-1) {
+    letter-spacing: .04em;
+    margin-top: 1.4em;
+}
+body.theme-light :is(.markdown-rendered, .cm-content) :is(h2, .cm-header-2) {
+    letter-spacing: .03em;
+    border-bottom: 1px solid rgba(168, 51, 28, .30);
+    padding-bottom: .22em;
+}
+body.theme-light :is(.markdown-rendered, .cm-content) :is(h3, .cm-header-3) {
+    letter-spacing: .02em;
+}
+body.theme-light :is(.h4, h4, .cm-header-4) {
+    letter-spacing: .02em;
+}
+body.theme-light :is(.markdown-rendered, .cm-content) :is(h5, .cm-header-5) {
+    letter-spacing: .05em;
+}
+body.theme-light :is(.markdown-rendered, .cm-content) :is(h6, .cm-header-6) {
+    letter-spacing: .12em;
+    font-variant: small-caps;
+}
+/* 目录/大纲里的层级跟着同一套色走，但保持中性墨色以免花 */
+body.theme-light .outline-view-item :is(.tree-item-inner, .tree-item-self) {
+    color: var(--paper-ink-soft);
+}
+body.theme-light .outline-view-item.is-active :is(.tree-item-inner, .tree-item-self) {
+    color: var(--paper-accent);
+}

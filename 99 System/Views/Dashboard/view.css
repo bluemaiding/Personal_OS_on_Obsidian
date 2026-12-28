@@ -1,0 +1,7 @@
+/*
+ * Dashboard Main View styles are intentionally centralized in:
+ *   .obsidian/snippets/dashboard.css
+ *
+ * Keeping this Dataview companion stylesheet empty prevents stale local
+ * rules from overriding the enabled Personal OS dashboard snippet.
+ */

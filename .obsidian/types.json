@@ -1,0 +1,18 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "id": "text",
+    "module_id": "text",
+    "module": "text",
+    "type": "text",
+    "parent_id": "text",
+    "status": "text",
+    "start_date": "date",
+    "end_date": "date",
+    "order": "number",
+    "enabled": "checkbox",
+    "progress": "number"
+  }
+}

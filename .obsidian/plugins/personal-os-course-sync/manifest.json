@@ -1,0 +1,9 @@
+{
+  "id": "personal-os-course-sync",
+  "name": "Personal OS Course Sync",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Reads the course list from the study vault and mirrors Personal OS tasks into each course folder.",
+  "author": "Personal OS",
+  "isDesktopOnly": true
+}

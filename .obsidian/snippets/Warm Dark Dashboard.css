@@ -1,0 +1,454 @@
+/*
+ * Warm Dark Dashboard —— 把 Personal OS 工作台的深色板从海军蓝整体搬到暖棕
+ * 由 .perf-backup/build-warm-dark-dashboard.mjs 从 dashboard.css 的 34 个 body.theme-dark 块机械重映射生成：
+ *   蓝灰→暖灰、蓝色强调→琥珀、绿稍微转暖、紫保留；亮度整体上调（越暗抬得越多）。
+ * 只覆盖深色；浅色走 dashboard.css 原值 + Paper Light。要改请改生成脚本再重跑。
+ */
+
+body.theme-dark .pos-task-modal-layer {
+    background: hsla(36, 55%, 10.3%, 0.68);
+    backdrop-filter: blur(4px);
+}
+
+body.theme-dark .pos-task-modal {
+    background: var(--pos-surface-raised, hsl(30, 34%, 25.6%));
+    box-shadow: 0 26px 80px hsla(0, 0%, 5%, 0.62);
+}
+
+body.theme-dark .pos-task-popover {
+    background: var(--pos-surface-raised, hsl(30, 34%, 25.6%));
+}
+
+body.theme-dark .personal-dashboard {
+    /* 活力绿在深色下要提亮、底纹要改成半透明，否则会是一块刺眼的浅绿 */
+    --pos-vital: hsl(78, 54%, 58.7%);
+    --pos-vital-bright: hsl(78, 58%, 71%);
+    --pos-vital-soft: hsla(78, 54%, 58.7%, 0.14);
+    --pos-vital-line: hsla(78, 54%, 58.7%, 0.38);
+    --pos-bg: hsl(30, 20%, 17.2%);
+    --pos-surface: hsl(30, 20%, 22.2%);
+    --pos-surface-raised: hsl(30, 34%, 25.6%);
+    --pos-surface-bright: hsl(30, 34%, 29.4%);
+    --pos-surface-tint: hsl(30, 20%, 20.4%);
+    --pos-surface-mid: hsl(30, 20%, 23.5%);
+    --pos-surface-pale: hsl(30, 34%, 27.2%);
+    --pos-surface-soft: hsl(30, 20%, 21.4%);
+    --pos-surface-green: hsl(30, 34%, 25.6%);
+    --pos-card: var(--pos-surface);
+    --pos-primary-soft: hsl(30, 34%, 30.4%);
+    --pos-accent-soft: hsl(30, 34%, 29.7%);
+    --pos-primary: hsl(36, 83%, 69.4%);
+    --pos-primary-dark: hsl(36, 42%, 80.6%);
+    --pos-primary-deep: hsl(36, 84%, 73.7%);
+    --pos-primary-strong: hsl(36, 76%, 65.3%);
+    --pos-primary-bright: hsl(36, 88%, 71.8%);
+    --pos-primary-ink: hsl(36, 42%, 90.6%);
+    --pos-primary-outline: hsl(36, 83%, 69.4%);
+    --pos-text: hsl(30, 34%, 96.5%);
+    --pos-text-secondary: hsl(30, 34%, 82.9%);
+    --pos-text-dim: hsl(30, 20%, 72.2%);
+    --pos-text-soft: hsl(30, 20%, 77.3%);
+    --pos-text-deep: hsl(30, 34%, 90.2%);
+    --pos-text-ink-1: hsl(30, 34%, 93.1%);
+    --pos-text-ink-2: hsl(30, 34%, 95.7%);
+    --pos-text-ink-3: hsl(30, 34%, 90.8%);
+    --pos-text-ink-4: hsl(30, 34%, 96.7%);
+    --pos-text-ink-5: hsl(30, 34%, 89.6%);
+    --pos-text-ink-6: hsl(30, 34%, 88%);
+    --pos-text-mid-1: hsl(30, 34%, 85.3%);
+    --pos-text-mid-2: hsl(30, 34%, 84.3%);
+    --pos-text-mid-3: hsl(30, 34%, 88.2%);
+    --pos-muted: hsl(30, 20%, 67.3%);
+    --pos-muted-2: hsl(30, 20%, 72.1%);
+    --pos-muted-3: hsl(30, 20%, 70.6%);
+    --pos-muted-4: hsl(30, 20%, 73.1%);
+    --pos-green-mid: hsl(36, 83%, 69.4%);
+    --pos-green-line-1: hsl(30, 34%, 32.9%);
+    --pos-green-line-2: hsl(30, 34%, 37%);
+    --pos-green-fill: hsl(30, 34%, 26.2%);
+    --pos-pill-green: hsl(30, 34%, 31.7%);
+    --pos-pill-red: hsl(348, 33%, 27.7%);
+    --pos-pill-amber: hsl(34, 37%, 31.7%);
+    --pos-pill-blue: hsl(30, 34%, 30.4%);
+    --pos-track-mute: hsl(30, 34%, 29.5%);
+    --pos-fill-weekly: hsl(30, 20%, 23%);
+    --pos-fill-review-ok: hsl(30, 34%, 26.2%);
+    --pos-fill-review-warn: hsl(39, 36%, 27.5%);
+    --pos-fill-review-info: hsl(30, 20%, 24.6%);
+    --pos-fill-direction: hsl(30, 20%, 22.2%);
+    --pos-fill-1: hsl(30, 20%, 24.6%);
+    --pos-fill-2: hsl(30, 34%, 25.6%);
+    --pos-fill-3: hsl(30, 34%, 27.2%);
+    --pos-fill-disabled: hsl(30, 34%, 30.1%);
+    --pos-line-pale: hsl(30, 34%, 29.5%);
+    --pos-line-warm: hsl(30, 34%, 28.2%);
+    --pos-line-strong: hsl(30, 34%, 36.6%);
+    --pos-line-accent: hsl(30, 34%, 41.1%);
+    --pos-line-accent-2: hsl(30, 34%, 50.6%);
+    --pos-line-scroll: hsl(30, 34%, 37.1%);
+    --pos-line-scroll-hover: hsl(30, 34%, 50.6%);
+    --pos-progress-track: hsl(30, 34%, 29%);
+    --pos-danger-ink: hsl(0, 42%, 81%);
+    --pos-danger-ink-2: hsl(15, 80%, 74.9%);
+    --pos-warn-ink: hsl(39, 80%, 71%);
+    --pos-danger-strong: hsl(0, 100%, 74.1%);
+    --pos-heat-0: hsl(30, 20%, 23%);
+    --pos-heat-none: hsl(30, 20%, 19.8%);
+    --pos-heat-pending: hsl(30, 34%, 31.7%);
+    --pos-heat-1: hsl(30, 34%, 34.1%);
+    --pos-heat-2: hsl(30, 34%, 39.8%);
+    --pos-heat-3: hsl(30, 34%, 50.4%);
+    --pos-heat-4: hsl(36, 54%, 58.1%);
+    --pos-heat-5: hsl(36, 80%, 73.3%);
+    --pos-fill-kpi: hsl(30, 34%, 25.6%);
+    --pos-ink-kpi-label: hsl(30, 20%, 76.9%);
+    --pos-ink-nav-idle: hsl(30, 34%, 78%);
+    --pos-ink-date-btn: hsl(36, 88%, 71.8%);
+    --pos-ink-warn: hsl(39, 80%, 71%);
+    --pos-ink-info: hsl(30, 34%, 82.9%);
+    --pos-ink-strong: hsl(30, 34%, 95.7%);
+    --pos-ink-legend: hsl(30, 20%, 70.6%);
+    --pos-border: hsla(30, 34%, 64.9%, 0.18);
+    --pos-border-strong: hsla(30, 34%, 69%, 0.32);
+    --pos-shadow: 0 4px 14px hsla(0, 0%, 5%, 0.45);
+    --pos-shadow-hover: 0 6px 18px hsla(0, 0%, 5%, 0.55);
+    --pos-a-f8e9b7: hsl(36, 57%, 30.1%);
+    --pos-a-fffdf5: hsl(36, 56%, 20.1%);
+    --pos-a-f5f7e2: hsl(30, 20%, 23.8%);
+    --pos-a-edf2d8: hsl(30, 34%, 26.2%);
+    --pos-a-f7f7e5: hsl(30, 20%, 23.3%);
+    --pos-a-f3f6e0: hsl(30, 20%, 24.3%);
+    --pos-a-f5f8e2: hsl(30, 20%, 23.8%);
+    --pos-a-f1f6dd: hsl(30, 20%, 24.9%);
+    --pos-a-edf3d8: hsl(30, 34%, 25.9%);
+    --pos-a-ffffff: hsl(0, 0%, 18.8%);
+    --pos-a-e8e6ef: hsl(30, 18%, 24.3%);
+    --pos-a-91ad58: hsl(30, 34%, 66.5%);
+    --pos-a-6f9438: hsl(30, 34%, 74.1%);
+    --pos-a-d6dcc7: hsl(30, 20%, 31.7%);
+    --pos-a-9a9e87: hsl(30, 16%, 60.3%);
+    --pos-a-a2a48f: hsl(30, 16%, 57.6%);
+    --pos-a-65873c: hsl(30, 34%, 75.7%);
+    --pos-a-d4dbc4: hsl(30, 20%, 27.2%);
+    --pos-a-9da18a: hsl(30, 16%, 59.3%);
+    --pos-a-727760: hsl(30, 15%, 72%);
+    --pos-a-d7dec5: hsl(30, 20%, 31.7%);
+    --pos-a-4c523f: hsl(30, 19%, 91%);
+    --pos-a-39402f: hsl(30, 18%, 92%);
+    --pos-a-8e927c: hsl(30, 14%, 64.6%);
+    --pos-a-9bb662: hsl(30, 34%, 62.8%);
+    --pos-a-d4dfb5: hsl(30, 34%, 28.7%);
+    --pos-a-6e9a45: hsl(30, 34%, 70.6%);
+    --pos-a-4b5040: hsl(30, 15%, 91%);
+    --pos-a-f6f8e9: hsl(30, 20%, 22.7%);
+    --pos-a-dce2cc: hsl(30, 20%, 30.1%);
+    --pos-a-faf9ef: hsl(30, 20%, 21.7%);
+    --pos-a-9a9d89: hsl(30, 14%, 60.1%);
+    --pos-a-9da08c: hsl(30, 15%, 59.1%);
+    --pos-a-314025: hsl(30, 20%, 92.4%);
+    --pos-a-606951: hsl(30, 17%, 77.5%);
+    --pos-a-536d35: hsl(30, 20%, 90.4%);
+    --pos-a-64734b: hsl(30, 20%, 76.7%);
+    --pos-a-50652f: hsl(30, 20%, 91%);
+    --pos-a-344126: hsl(30, 20%, 92.4%);
+    --pos-a-7a806c: hsl(30, 14%, 71.4%);
+    --pos-a-f1f3e5: hsl(30, 20%, 24.1%);
+    --pos-a-4e5f35: hsl(30, 20%, 91%);
+    --pos-a-d8dcc6: hsl(30, 20%, 27%);
+    --pos-a-91a665: hsl(30, 20%, 65.5%);
+    --pos-a-ccd3b6: hsl(30, 20%, 30.4%);
+    --pos-a-faf9f2: hsl(30, 20%, 21.1%);
+    --pos-a-819b4d: hsl(30, 34%, 72.1%);
+    --pos-a-718a41: hsl(30, 34%, 74.1%);
+    --pos-a-5f6751: hsl(30, 17%, 77.6%);
+    --pos-a-77865a: hsl(30, 20%, 70.4%);
+    --pos-a-f1f4e2: hsl(30, 20%, 24.3%);
+    --pos-a-d5dfb8: hsl(30, 34%, 28.2%);
+    --pos-a-ccd8ad: hsl(30, 34%, 30.9%);
+    --pos-a-fbfbee: hsl(36, 51%, 21.7%);
+    --pos-a-c7d79f: hsl(30, 34%, 49.7%);
+    --pos-a-f7f6ec: hsl(30, 20%, 22.5%);
+    --pos-a-979b82: hsl(30, 16%, 62%);
+    --pos-a-ebeddf: hsl(30, 34%, 25.6%);
+    --pos-a-f0f3df: hsl(30, 20%, 24.9%);
+    --pos-a-eef2df: hsl(30, 20%, 24.9%);
+    --pos-a-64784a: hsl(30, 20%, 75.9%);
+    --pos-a-7f806f: hsl(30, 12%, 70.8%);
+    --pos-a-e8e9d9: hsl(30, 20%, 27.2%);
+    --pos-a-6f735e: hsl(30, 15%, 73.1%);
+    --pos-a-8b8e7b: hsl(30, 13%, 65.7%);
+    --pos-a-eef3dc: hsl(30, 34%, 25.4%);
+    --pos-a-9a9d87: hsl(30, 15%, 60.5%);
+    --pos-a-f2f1e5: hsl(30, 20%, 24.1%);
+    --pos-a-919480: hsl(30, 13%, 63.6%);
+    --pos-a-ecebdf: hsl(30, 20%, 25.9%);
+    --pos-a-898b79: hsl(30, 12%, 66.7%);
+    --pos-a-4c5d35: hsl(30, 20%, 91%);
+    --pos-a-f5f6e8: hsl(30, 20%, 23.3%);
+    --pos-a-fffef8: hsl(36, 58%, 19.3%);
+    --pos-a-334027: hsl(30, 20%, 92.4%);
+    --pos-a-8da45d: hsl(30, 34%, 67.3%);
+    --pos-a-cfd5b7: hsl(30, 20%, 29.7%);
+    --pos-a-8f927e: hsl(30, 14%, 64.4%);
+    --pos-a-525847: hsl(30, 14%, 90.6%);
+    --pos-a-59604c: hsl(30, 18%, 90.2%);
+    --pos-a-7653ed: hsl(30, 34%, 55%);
+    --pos-a-6640df: hsl(30, 34%, 61.6%);
+    --pos-a-287c55: hsl(30, 20%, 90.4%);
+    --pos-a-bd3a45: hsl(355, 29%, 69.4%);
+    --pos-a-9bb36b: hsl(30, 34%, 61.6%);
+    --pos-a-e0ebbe: hsl(30, 34%, 30.9%);
+    --pos-a-68764f: hsl(30, 20%, 75.3%);
+    --pos-a-dbe2ca: hsl(30, 34%, 30.4%);
+    --pos-a-f8f7ed: hsl(30, 20%, 22.2%);
+    --pos-a-eef3df: hsl(30, 20%, 24.9%);
+    --pos-a-65734c: hsl(30, 20%, 76.5%);
+    --pos-a-4f6729: hsl(30, 20%, 91%);
+    --pos-a-cbd7ad: hsl(30, 34%, 30.9%);
+    --pos-a-edf3dc: hsl(30, 34%, 25.4%);
+    --pos-a-7a8467: hsl(30, 17%, 71.6%);
+    --pos-a-7e846f: hsl(30, 14%, 70.2%);
+    --pos-a-52672f: hsl(30, 20%, 90.8%);
+    --pos-a-e8efd7: hsl(30, 34%, 26.7%);
+    --pos-a-555d46: hsl(30, 18%, 90.6%);
+    --pos-a-f0f3e4: hsl(30, 20%, 24.3%);
+    --pos-a-a95747: hsl(10, 22%, 70.6%);
+    --pos-a-818675: hsl(30, 12%, 68.6%);
+    --pos-a-dfe2d3: hsl(30, 20%, 29.1%);
+    --pos-a-42493a: hsl(30, 15%, 91.4%);
+    --pos-a-dce1cf: hsl(30, 20%, 29.9%);
+    --pos-a-60694e: hsl(30, 19%, 77.8%);
+    --pos-a-4e6929: hsl(30, 20%, 91%);
+    --pos-a-cbd8ab: hsl(30, 34%, 31.2%);
+    --pos-a-e7efd2: hsl(30, 34%, 27.2%);
+    --pos-a-dce3c9: hsl(30, 34%, 30.4%);
+    --pos-a-f1f4e4: hsl(30, 20%, 24.1%);
+    --pos-a-4e5c39: hsl(30, 20%, 91%);
+    --pos-a-8a7656: hsl(30, 20%, 70.2%);
+    --pos-a-e7e8dc: hsl(30, 20%, 27%);
+    --pos-a-e2e4d6: hsl(30, 20%, 28.3%);
+    --pos-a-767c68: hsl(30, 14%, 72.9%);
+    --pos-a-f5f5ea: hsl(30, 20%, 23%);
+    --pos-a-606651: hsl(30, 16%, 77.8%);
+    --pos-a-fafaf2: hsl(30, 20%, 21.1%);
+    --pos-a-7d9a48: hsl(30, 34%, 73.3%);
+    --pos-a-717861: hsl(30, 15%, 71.6%);
+    --pos-a-444c38: hsl(30, 20%, 91.4%);
+    --pos-a-777c6d: hsl(30, 12%, 72.1%);
+    --pos-a-a45345: hsl(8, 22%, 72.1%);
+    --pos-a-f7e5dc: hsl(21, 35%, 24.6%);
+    --pos-a-8a6b35: hsl(30, 34%, 76.5%);
+    --pos-a-3d5f8a: hsl(36, 53%, 78.6%);
+    --pos-prio-p0: hsl(7, 77%, 72.7%);
+    --pos-prio-p1: hsl(36, 75%, 78.8%);
+    --pos-prio-p2: hsl(96, 51%, 69.2%);
+    --pos-a-e2ebf5: hsl(30, 34%, 30.4%);
+    --pos-a-f3ead2: hsl(30, 34%, 27%);
+    --pos-a-667050: hsl(30, 20%, 76.1%);
+    --pos-a-e9eedb: hsl(30, 34%, 26.2%);
+    --pos-a-5e7443: hsl(30, 20%, 77.8%);
+    --pos-a-e4ecd3: hsl(30, 34%, 27.8%);
+    --pos-a-80765f: hsl(30, 19%, 70.6%);
+    --pos-a-f0ecdf: hsl(30, 34%, 25.4%);
+    --pos-a-858a78: hsl(30, 13%, 67.1%);
+    --pos-a-999c8a: hsl(30, 13%, 60.1%);
+    --pos-a-7b806e: hsl(30, 13%, 71%);
+    --pos-a-f4f4e9: hsl(30, 20%, 23.3%);
+    --pos-a-46503a: hsl(30, 20%, 91.2%);
+    --pos-a-7d856c: hsl(30, 16%, 70.4%);
+    --pos-a-ebeadd: hsl(30, 20%, 26.4%);
+    --pos-a-466321: hsl(30, 20%, 91.4%);
+    --pos-a-b9cb8b: hsl(30, 34%, 50.6%);
+    --pos-a-e4edcc: hsl(30, 34%, 28.6%);
+    --pos-a-f6f7ed: hsl(30, 20%, 22.2%);
+    --pos-a-8a8f7b: hsl(30, 13%, 65.5%);
+    --pos-a-6c7658: hsl(30, 19%, 73.7%);
+    --pos-a-f4f6e9: hsl(30, 20%, 23%);
+    --pos-a-fbede7: hsl(18, 39%, 22.5%);
+}
+
+body.theme-dark .pos-main-hero,
+body.theme-dark .pos-module-hero {
+    background-image:
+        repeating-linear-gradient(90deg, hsla(36, 69%, 70.2%, 0.1) 0 1px, transparent 1px 44px),
+        repeating-linear-gradient(0deg, hsla(36, 69%, 70.2%, 0.07) 0 1px, transparent 1px 44px),
+        radial-gradient(58% 120% at 88% 8%, hsla(36, 60%, 53.5%, 0.58), transparent 62%),
+        radial-gradient(46% 110% at 12% 96%, hsla(36, 63%, 43.8%, 0.52), transparent 60%),
+        linear-gradient(115deg, transparent 38%, hsla(36, 88%, 79.4%, 0.13) 47%, transparent 56%),
+        linear-gradient(105deg, hsl(30, 20%, 16.6%) 0%, hsl(30, 20%, 21.9%) 42%, hsl(30, 34%, 27%) 78%, hsl(30, 20%, 16.6%) 100%);
+}
+
+body.theme-dark .pos-quote,
+body.theme-dark .pos-hero-copy .pos-quote-row div {
+    color: hsl(36, 42%, 97%);
+}
+
+body.theme-dark .pos-date {
+    color: hsl(30, 34%, 85.3%);
+}
+
+body.theme-dark .pos-module-title-separator,
+body.theme-dark .pos-hero-copy .pos-module-title-separator {
+    color: hsla(36, 42%, 81.2%, 0.7);
+}
+
+body.theme-dark .heat-day.heat-4,
+body.theme-dark .heat-day.heat-5 {
+    color: hsl(30, 20%, 16.4%);
+}
+
+body.theme-dark .pos-direction-name span,
+body.theme-dark .pos-weekly-summary strong,
+body.theme-dark .review-success strong {
+    color: hsl(36, 42%, 90.6%);
+}
+
+body.theme-dark .pos-panel-title,
+body.theme-dark .research-section-title,
+body.theme-dark .pos-module-title-secondary {
+    color: hsl(36, 42%, 80.6%);
+}
+
+body.theme-dark .personal-dashboard input[type="checkbox"] {
+    accent-color: hsl(36, 83%, 69.4%);
+}
+
+body.theme-dark .personal-dashboard input[type="date"],
+body.theme-dark .personal-dashboard select {
+    color-scheme: dark;
+}
+
+body.theme-dark .workspace-split.mod-left-split,
+body.theme-dark .workspace-ribbon.mod-left,
+body.theme-dark .personal-dashboard {
+    --pos-calendar-accent: hsl(36, 83%, 69.4%);
+    --pos-calendar-accent-soft: hsl(30, 34%, 30.4%);
+    --pos-calendar-border: hsla(30, 34%, 64.9%, 0.16);
+    --pos-calendar-muted: hsl(30, 20%, 67.3%);
+}
+
+body.theme-dark .workspace-ribbon.mod-left {
+    background: hsl(30, 20%, 17.2%);
+    border-color: hsla(30, 34%, 64.9%, 0.14);
+}
+
+body.theme-dark .workspace-ribbon.mod-left .clickable-icon {
+    color: hsl(30, 34%, 78%);
+}
+
+body.theme-dark .workspace-ribbon.mod-left .clickable-icon:hover,
+body.theme-dark .workspace-ribbon.mod-left .clickable-icon.is-active {
+    background: hsl(30, 34%, 26.2%);
+    color: hsl(36, 42%, 80.6%);
+}
+
+body.theme-dark .workspace-split.mod-left-split,
+body.theme-dark .workspace-split.mod-left-split .workspace-tabs,
+body.theme-dark .workspace-split.mod-left-split .workspace-tab-container,
+body.theme-dark .workspace-split.mod-left-split .workspace-leaf,
+body.theme-dark .workspace-split.mod-left-split .view-content,
+body.theme-dark .workspace-split.mod-left-split .nav-files-container {
+    background: hsl(30, 20%, 19%);
+    color: hsl(30, 34%, 96.5%);
+}
+
+body.theme-dark .workspace-split.mod-left-split .workspace-tab-header-container,
+body.theme-dark .workspace-split.mod-left-split .nav-header,
+body.theme-dark .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+    background: hsl(30, 20%, 17.2%);
+    border-color: hsla(30, 34%, 64.9%, 0.14);
+}
+
+body.theme-dark .workspace-split.mod-left-split .workspace-tab-header,
+body.theme-dark .workspace-split.mod-left-split .nav-action-button,
+body.theme-dark .workspace-split.mod-left-split .workspace-sidedock-vault-profile .clickable-icon {
+    color: hsl(30, 20%, 67.3%);
+}
+
+body.theme-dark .workspace-split.mod-left-split .workspace-tab-header:hover,
+body.theme-dark .workspace-split.mod-left-split .workspace-tab-header.is-active,
+body.theme-dark .workspace-split.mod-left-split .nav-action-button:hover {
+    background: hsl(30, 34%, 26.2%);
+    color: hsl(36, 42%, 80.6%);
+}
+
+body.theme-dark .workspace-split.mod-left-split .nav-file-title,
+body.theme-dark .workspace-split.mod-left-split .nav-folder-title {
+    color: hsl(30, 34%, 88.2%);
+}
+
+body.theme-dark .workspace-split.mod-left-split .nav-file-title:hover,
+body.theme-dark .workspace-split.mod-left-split .nav-folder-title:hover {
+    background: hsl(30, 20%, 23.5%);
+    color: hsl(30, 34%, 96.5%);
+}
+
+body.theme-dark .workspace-split.mod-left-split .nav-file-title.is-active {
+    background: hsl(30, 34%, 31.7%);
+    color: hsl(36, 42%, 90.6%);
+}
+
+body.theme-dark .workspace-leaf-content[data-type="personal-os-sidebar-calendar"] .view-content,
+body.theme-dark .personal-os-calendar-view {
+    background: hsl(30, 20%, 19%);
+}
+
+body.theme-dark .personal-os-calendar-view {
+    --pos-calendar-accent: hsl(36, 83%, 69.4%);
+    --pos-calendar-accent-soft: hsl(30, 34%, 30.4%);
+    --pos-calendar-border: hsla(30, 34%, 64.9%, 0.16);
+    --pos-calendar-muted: hsl(30, 20%, 67.3%);
+}
+
+body.theme-dark .personal-os-calendar-view .pos-sidebar-day:not(.is-empty):not(.is-today):hover {
+    color: hsl(36, 42%, 90.6%);
+}
+
+body.theme-dark .personal-os-calendar-view .pos-sidebar-time {
+    color: hsl(36, 42%, 90.6%);
+}
+
+body.theme-dark .pos-sidebar-calendar {
+    color: hsl(30, 34%, 96.5%);
+}
+
+body.theme-dark .pos-sidebar-full-date {
+    color: hsl(30, 34%, 82.9%);
+}
+
+body.theme-dark .pos-sidebar-week,
+body.theme-dark .pos-sidebar-month-button {
+    color: hsl(30, 20%, 72.2%);
+}
+
+body.theme-dark .pos-sidebar-day {
+    color: hsl(30, 34%, 90.2%);
+}
+
+body.theme-dark .pos-sidebar-day:not(.is-empty):not(.is-today):hover {
+    color: hsl(30, 34%, 96.5%);
+}
+
+body.theme-dark .pos-sidebar-day.is-today {
+    color: hsl(30, 20%, 16.4%);
+}
+
+/* 语义色手工收尾：机械重映射会把旧板里「成功=蓝」也变成琥珀，跟「警告」撞色，这里拆成 绿/琥珀/珊瑚 三档 */
+body.theme-dark .personal-dashboard {
+    --pos-green-mid: hsl(96, 46%, 60%);
+    --pos-green-line-1: hsl(96, 30%, 34%);
+    --pos-green-line-2: hsl(96, 30%, 40%);
+    --pos-green-fill: hsla(96, 46%, 60%, .16);
+    --pos-pill-green: hsla(96, 46%, 60%, .16);
+    --pos-pill-amber: hsla(36, 85%, 62%, .16);
+    --pos-pill-red: hsla(8, 80%, 66%, .16);
+    --pos-warn-ink: hsl(36, 85%, 66%);
+    --pos-ink-warn: hsl(36, 85%, 66%);
+    --pos-ink-info: hsl(198, 70%, 68%);
+    --pos-danger-ink: hsl(8, 70%, 70%);
+    --pos-danger-ink-2: hsl(8, 70%, 76%);
+    --pos-danger-strong: hsl(8, 80%, 62%);
+    --pos-fill-review-ok: hsla(96, 46%, 60%, .14);
+    --pos-fill-review-warn: hsla(36, 85%, 62%, .14);
+    --pos-fill-review-info: hsla(198, 70%, 64%, .14);
+}

@@ -1,0 +1,302 @@
+.workspace-leaf-content[data-type="personal-os-sidebar-calendar"] .view-content {
+    padding: 0;
+    overflow: hidden;
+    background: #f8f7ec;
+}
+
+.personal-os-calendar-view {
+    --pos-calendar-accent: #7d9b47;
+    --pos-calendar-accent-soft: #edf3d8;
+    --pos-calendar-border: rgba(126, 137, 89, .18);
+    --pos-calendar-muted: #8f927e;
+    height: 100%;
+    min-height: 290px;
+    background: #f8f7ec;
+}
+
+.pos-sidebar-calendar {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 15px 15px 13px;
+    color: #303528;
+    font-variant-numeric: tabular-nums;
+}
+
+.pos-sidebar-current {
+    display: grid;
+    justify-items: center;
+}
+
+.pos-sidebar-full-date {
+    justify-self: start;
+    color: #404733;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.pos-sidebar-clock {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 7px;
+    margin: 9px 0 3px;
+}
+
+.pos-sidebar-time {
+    color: var(--pos-calendar-accent);
+    font-size: 36px;
+    font-weight: 430;
+    line-height: 1;
+    letter-spacing: .04em;
+}
+
+.pos-sidebar-period {
+    padding: 3px 7px;
+    border-radius: 7px;
+    background: var(--pos-calendar-accent-soft);
+    color: var(--pos-calendar-accent);
+    font-size: 10px;
+}
+
+.pos-sidebar-week {
+    justify-self: start;
+    color: #70745f;
+    font-size: 10px;
+}
+
+.pos-sidebar-divider {
+    height: 1px;
+    margin: 11px 0 9px;
+    background: var(--pos-calendar-border);
+}
+
+.pos-sidebar-month-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 27px;
+}
+
+.pos-sidebar-month-header > strong {
+    font-size: 12px;
+}
+
+.pos-sidebar-month-controls {
+    display: flex;
+    gap: 4px;
+}
+
+.pos-sidebar-month-button {
+    display: grid;
+    width: 25px;
+    height: 25px;
+    min-height: 25px;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #69705a;
+    box-shadow: none;
+    font-size: 18px;
+}
+
+.pos-sidebar-month-button:hover {
+    background: var(--pos-calendar-accent-soft);
+    color: var(--pos-calendar-accent);
+}
+
+.pos-sidebar-weekdays,
+.pos-sidebar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+}
+
+.pos-sidebar-weekdays {
+    margin-top: 5px;
+    color: var(--pos-calendar-muted);
+    font-size: 9px;
+}
+
+.pos-sidebar-weekdays > div,
+.pos-sidebar-day {
+    display: grid;
+    min-width: 0;
+    place-items: center;
+}
+
+.pos-sidebar-weekdays > div {
+    height: 24px;
+}
+
+.pos-sidebar-day {
+    width: 27px;
+    height: 27px;
+    margin: 1px auto;
+    border-radius: 8px;
+    color: #3f4635;
+    font-size: 10px;
+}
+
+.pos-sidebar-day:not(.is-empty):not(.is-today):hover {
+    background: var(--pos-calendar-accent-soft);
+    color: #587326;
+}
+
+.pos-sidebar-day.is-empty {
+    visibility: hidden;
+}
+
+.pos-sidebar-day.is-today {
+    background: var(--pos-calendar-accent);
+    color: #fffdf5;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(77, 88, 52, .16);
+}
+
+/* Left sidebar chrome and File Explorer share the Personal OS cream/sage skin. */
+.workspace-split.mod-left-split,
+.workspace-split.mod-left-split .workspace-tabs,
+.workspace-split.mod-left-split .workspace-tab-container,
+.workspace-split.mod-left-split .workspace-leaf,
+.workspace-split.mod-left-split .view-content,
+.workspace-split.mod-left-split .nav-files-container {
+    background: #f8f7ec;
+    color: #303528;
+}
+
+.workspace-split.mod-left-split .workspace-tab-header-container,
+.workspace-split.mod-left-split .nav-header,
+.workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+    background: #f5f4e7;
+    border-color: rgba(126, 137, 89, .18);
+}
+
+.workspace-split.mod-left-split .workspace-tab-header,
+.workspace-split.mod-left-split .nav-action-button,
+.workspace-split.mod-left-split .workspace-sidedock-vault-profile .clickable-icon {
+    color: #737a61;
+}
+
+.workspace-split.mod-left-split .workspace-tab-header:hover,
+.workspace-split.mod-left-split .workspace-tab-header.is-active,
+.workspace-split.mod-left-split .nav-action-button:hover {
+    background: #edf3d8;
+    color: #587326;
+}
+
+.workspace-split.mod-left-split .nav-file-title,
+.workspace-split.mod-left-split .nav-folder-title {
+    color: #555b48;
+    border-radius: 6px;
+}
+
+.workspace-split.mod-left-split .nav-file-title:hover,
+.workspace-split.mod-left-split .nav-folder-title:hover {
+    background: #f0f3df;
+    color: #40502e;
+}
+
+.workspace-split.mod-left-split .nav-file-title.is-active {
+    background: #e5edc9;
+    color: #587326;
+}
+
+.workspace-ribbon.mod-left {
+    background: #f5f4e7;
+    border-color: rgba(126, 137, 89, .18);
+}
+
+.workspace-ribbon.mod-left .clickable-icon {
+    color: #737a61;
+}
+
+.workspace-ribbon.mod-left .clickable-icon:hover,
+.workspace-ribbon.mod-left .clickable-icon.is-active {
+    background: #e9efd3;
+    color: #587326;
+}
+
+@media (max-width: 250px) {
+    .pos-sidebar-calendar {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .pos-sidebar-time {
+        font-size: 31px;
+    }
+
+    .pos-sidebar-day {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* =========================================================
+   任务标记：日期数字下方一行，完成打钩、有欠账写差几个
+   ========================================================= */
+
+.pos-sidebar-day {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+}
+
+.pos-sidebar-day-badge {
+    height: 11px;
+    margin-top: 1px;
+    font-size: 9px;
+    line-height: 1.1;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.pos-sidebar-day.has-tasks {
+    box-shadow: inset 0 0 0 1px var(--pos-calendar-border);
+}
+
+.pos-sidebar-day.has-tasks:not(.is-clear) .pos-sidebar-day-badge {
+    color: #c75858;
+}
+
+.pos-sidebar-day.is-clear .pos-sidebar-day-badge {
+    color: #2f7d4f;
+}
+
+.pos-sidebar-day.is-selected {
+    outline: 2px solid var(--pos-calendar-accent);
+    outline-offset: -2px;
+    font-weight: 700;
+}
+
+.pos-sidebar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 8px;
+    margin-top: 9px;
+    font-size: 9px;
+    color: var(--pos-calendar-muted);
+}
+
+.pos-sidebar-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.pos-sidebar-legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.pos-sidebar-legend-dot.is-today-sample { background: var(--pos-calendar-accent); }
+.pos-sidebar-legend-dot.is-selected-sample { box-shadow: inset 0 0 0 2px var(--pos-calendar-accent); }
+.pos-sidebar-legend-dot.has-tasks-sample { background: #c75858; }
+.pos-sidebar-legend-dot.is-clear-sample { background: #2f7d4f; }

@@ -1,0 +1,143 @@
+/*
+ * Warm Rainbow Dark —— 在 Primary 的暖棕深色板上给标题分级上色
+ * 只作用于深色（body.theme-dark），浅色那套 Paper Light 不受影响。
+ * 色值全部对着 Primary 深色背景 hsl(30,19%,15%) = #2e261f 算过 WCAG 对比度：
+ *   h1 10.88 · h2 5.54 · h3 7.74 · h4 7.54 · h5 7.02 · h6 6.06 · 加粗 9.21 · 高亮 7.92
+ */
+
+body.theme-dark {
+    --h1-color: hsl(32, 48%, 85%);   /* 奶油白 */
+    --h2-color: hsl(12, 82%, 66%);   /* 珊瑚橙 */
+    --h3-color: hsl(36, 85%, 62%);   /* 琥珀金 */
+    --h4-color: hsl(96, 46%, 60%);   /* 苔绿 */
+    --h5-color: hsl(198, 70%, 64%);  /* 天蓝 */
+    --h6-color: hsl(268, 58%, 74%);  /* 淡紫 */
+    --h1-size: 1.75em;
+    --h2-size: 1.4em;
+    --h3-size: 1.18em;
+}
+
+/* 直接点名一遍，防止主题用更高优先级的选择器盖掉变量 */
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(h1, .cm-header-1):not(.pos-schedule-host *) { color: var(--h1-color); }
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(h2, .cm-header-2):not(.pos-schedule-host *) { color: var(--h2-color); }
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(h3, .cm-header-3):not(.pos-schedule-host *) { color: var(--h3-color); }
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(h4, .cm-header-4):not(.pos-schedule-host *) { color: var(--h4-color); }
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(h5, .cm-header-5):not(.pos-schedule-host *) { color: var(--h5-color); }
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(h6, .cm-header-6):not(.pos-schedule-host *) { color: var(--h6-color); }
+
+/* 层级感：字距逐级加大，h2 带一条同色细线当章节分隔 */
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(h1, .cm-header-1):not(.pos-schedule-host *) { letter-spacing: .03em; }
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(h2, .cm-header-2):not(.pos-schedule-host *) {
+    letter-spacing: .03em;
+    border-bottom: 1px solid hsla(12, 82%, 66%, .32);
+    padding-bottom: .2em;
+}
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(h3, .cm-header-3):not(.pos-schedule-host *) { letter-spacing: .02em; }
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(h5, .cm-header-5):not(.pos-schedule-host *) { letter-spacing: .05em; }
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(h6, .cm-header-6):not(.pos-schedule-host *) {
+    letter-spacing: .12em;
+    font-variant: small-caps;
+}
+
+/* 笔记自己的大标题跟 h1 同色 */
+body.theme-dark .inline-title { color: var(--h1-color); letter-spacing: .03em; }
+
+/* 行内强调：加粗暖金、斜体天蓝、高亮薄荷划线、行内码琥珀 */
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(strong, .cm-strong):not(.pos-schedule-host *) { color: hsl(42, 85%, 66%); }
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :is(em, .cm-em):not(.pos-schedule-host *) { color: hsl(198, 60%, 70%); }
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) mark,
+body.theme-dark .cm-highlight {
+    background: none;
+    color: hsl(160, 50%, 62%);
+    border-bottom: 2px solid hsla(160, 50%, 62%, .55);
+}
+body.theme-dark :is(.markdown-rendered, .cm-s-obsidian) :not(pre) > code { color: hsl(36, 85%, 68%); }
+
+/* 列表符号按层级走色，正文保持原样 */
+body.theme-dark .markdown-rendered ul li::marker { color: hsl(36, 85%, 62%); }
+body.theme-dark .markdown-rendered ol li::marker { color: hsl(198, 70%, 64%); }
+body.theme-dark .markdown-rendered ul ul li::marker { color: hsl(96, 46%, 60%); }
+
+/* 引用块与 callout：左边条跟着所属层级的色相 */
+body.theme-dark .markdown-rendered blockquote,
+body.theme-dark .cm-blockquote {
+    border-left: 4px solid hsl(268, 58%, 74%);
+}
+body.theme-dark .callout[data-callout="tip"],
+body.theme-dark .callout[data-callout="hint"] { --callout-color: 108, 200, 106; }
+body.theme-dark .callout[data-callout="warning"],
+body.theme-dark .callout[data-callout="caution"] { --callout-color: 240, 175, 76; }
+body.theme-dark .callout[data-callout="question"],
+body.theme-dark .callout[data-callout="abstract"] { --callout-color: 99, 189, 227; }
+
+/* ── 表格：底比页面更亮一点（原来用的是 11~14% 的深灰，压得慌），
+      表头琥珀字 + 2px 同色下划线，斑马纹只用 2% 提亮，鼠标划过整行发光。
+      对比度：正文/表格底 7.25，正文/表头 5.81，琥珀表头字/表头底 5.88 ── */
+body.theme-dark {
+    --table-background: hsl(32, 20%, 22.5%);
+    --table-header-background: hsl(33, 24%, 27%);
+    --table-header-background-hover: hsl(34, 26%, 31%);
+    --table-column-alt-background: hsla(32, 20%, 25%, .5);
+    --table-row-even-background: hsla(32, 20%, 25%, .45);
+    --table-row-odd-background: transparent;
+    --table-row-hover-background: hsla(36, 40%, 40%, .18);
+    --table-border-color: hsl(32, 25%, 34%);
+    --table-header-color: hsl(36, 85%, 68%);
+    --table-text-color: hsl(34, 39%, 74%);
+}
+body.theme-dark :is(.markdown-rendered, .cm-embed-block) table {
+    border: 1px solid var(--table-border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+body.theme-dark :is(.markdown-rendered, .cm-embed-block) :is(th, td) {
+    border-color: var(--table-border-color);
+    padding: 9px 15px;
+    line-height: 1.6;
+}
+body.theme-dark :is(.markdown-rendered, .cm-embed-block) th {
+    background: var(--table-header-background);
+    color: var(--table-header-color);
+    font-weight: 600;
+    letter-spacing: .04em;
+    border-bottom: 2px solid hsla(36, 85%, 62%, .5);
+}
+body.theme-dark :is(.markdown-rendered, .cm-embed-block) tbody tr:hover > td {
+    background: var(--table-row-hover-background);
+}
+/* 第一列当"项目名"看：稍微加重 + 奶油白 */
+body.theme-dark .markdown-rendered tbody td:first-child {
+    color: hsl(32, 48%, 85%);
+    font-weight: 600;
+}
+/* 宽表横向滚，别把字挤成竖排 */
+body.theme-dark .markdown-rendered .table-wrapper {
+    overflow-x: auto;
+}
+body.theme-dark .markdown-rendered .table-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+body.theme-dark .markdown-rendered .table-wrapper::-webkit-scrollbar-thumb {
+    background: hsla(36, 40%, 50%, .45);
+    border-radius: 4px;
+}
+
+/* ── 整体提亮一档（你的意见：底太深，但别亮到像浅色）
+      Primary 原来的灰阶是"数字越大越暗"，页面 15%、卡片 14%/13%/11%，
+      所以 callout、引用、代码块都比页面还暗，看着像挖了个坑。
+      这里把 110/120 反过来做成比页面亮，只留 130 当"深槽"，页面本身 15% → 18%（仍是深色）。 ── */
+body.theme-dark {
+    --color-d-gray-130: hsl(30, 17%, 16%);
+    --color-d-gray-120: hsl(30, 18%, 23.5%);
+    --color-d-gray-110: hsl(31, 19%, 21%);
+    --color-d-gray-100: hsl(30, 19%, 18%);
+    --color-d-gray-90: hsl(33, 20%, 20.5%);
+    --color-d-gray-80: hsl(28, 22%, 24%);
+    --color-d-gray-70: hsl(31, 27%, 30%);
+    --color-d-gray-60: hsl(33, 27%, 38%);
+    --color-d-gray-50: hsl(34, 26%, 58%);
+    --color-d-gray-40: hsl(35, 30%, 62%);
+    /* 次要文字/卡片 4.87，最弱文字/卡片 4.6，都过 4.5 */
+}
