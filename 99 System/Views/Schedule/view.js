@@ -1714,7 +1714,7 @@ function openEditor(options = {}) {
             <input type="time" data-f="end" value="${escapeHtml(endValue)}" step="300">
           </label>
         </div>
-        <div class="ps-modal-hint" data-time-hint>${ic("info")}<span>两个时间都留空 = 未排期，会落在「全天」栏；只填开始 = 默认 1 小时。</span></div>
+        <div class="ps-modal-hint" data-time-hint>${ic("info")}<span data-time-hint-text>两个时间都留空 = 未排期，会落在「全天」栏；只填开始 = 默认 1 小时。</span></div>
         <div class="ps-durations ps-modal-durations">
           ${[30, 60, 90, 120, 180].map(minutes => `<button type="button" class="ps-dur" data-modal-dur="${minutes}">${durationLabel(minutes)}</button>`).join("")}
           <button type="button" class="ps-dur is-clear" data-modal-dur="0">清除时间</button>
@@ -1762,7 +1762,7 @@ function openEditor(options = {}) {
     const moduleSelect = modalEl.querySelector('[data-f="module_id"]');
     const courseSelect = modalEl.querySelector('[data-f="course"]');
     const errorEl = modalEl.querySelector("[data-modal-error]");
-    const hintEl = modalEl.querySelector("[data-time-hint] span");
+    const hintEl = modalEl.querySelector("[data-time-hint-text]");
 
     function fillCourses(selected) {
         const names = categoryNamesOf(moduleSelect.value);
