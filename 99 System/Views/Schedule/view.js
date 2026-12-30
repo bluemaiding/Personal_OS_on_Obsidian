@@ -1567,15 +1567,17 @@ function quickBlock(hourHeight) {
     <div class="ps-quick" data-quick style="top:${top}px;min-height:${height}px">
       <div class="ps-quick-time">${ic("clock")}<span class="ps-quick-range">${rangeLabel(quick.start, quick.end)}</span><span class="ps-quick-len">· ${durationLabel(quick.end - quick.start)}</span></div>
       <input type="text" class="ps-quick-input" data-quick-title value="${escapeHtml(quick.title)}"
-             placeholder="任务名称，回车保存" autocomplete="off" aria-label="新任务名称">
+             placeholder="任务名称，回车或点别处保存" autocomplete="off" aria-label="新任务名称">
       <div class="ps-quick-foot">
-        <button type="button" class="ps-quick-save" data-quick-save title="保存（回车）">${ic("check")}<span>保存</span></button>
+        <button type="button" class="ps-quick-save" data-quick-save title="保存（回车或点别处）">${ic("check")}<span>保存</span></button>
         <button type="button" class="ps-quick-more" data-quick-more title="打开完整编辑：模块 / 分类 / 优先级 / 目标">${ic("sliders-horizontal")}<span>更多选项</span></button>
         <button type="button" class="ps-quick-x" data-quick-cancel title="取消（Esc）" aria-label="取消新建">${ic("x")}</button>
       </div>
     </div>`;
 }
-function openQuick(preset) {
+async function openQuick(preset) {
+    // 旧草稿还在又拖新选区/双击：先把已打好的名字落盘，别覆盖丢掉
+    if (state.quick?.title.trim()) await saveQuick();
     closeMenu();
     closeModal();
     state.quick = {
@@ -1596,7 +1598,7 @@ function focusQuick(selectAll = false) {
         const wide = block.clientWidth;
         block.classList.toggle("is-tight", wide < 200);
         block.classList.toggle("is-mini", wide < 148);
-        input.placeholder = wide < 200 ? "任务名称" : "任务名称，回车保存";
+        input.placeholder = wide < 200 ? "任务名称" : "任务名称，回车或点别处保存";
     }
     if (document.activeElement !== input) input.focus({ preventScroll: true });
     if (selectAll) input.select();
@@ -2109,7 +2111,7 @@ async function onPointerUp(event) {
         const from = Math.min(drag.anchor, drag.current);
         const to = Math.max(drag.anchor, drag.current);
         drag.el?.remove();
-        openQuick({ date: drag.date, start: from, end: Math.max(from + 30, to) });
+        await openQuick({ date: drag.date, start: from, end: Math.max(from + 30, to) });
         return;
     }
     if (drag.mode === "move") {
@@ -2284,11 +2286,11 @@ async function onClick(event) {
     }
 }
 
-function onDblClick(event) {
+async function onDblClick(event) {
     const column = event.target.closest?.(".ps-col");
     if (column && !event.target.closest?.(".ps-event, .ps-quick")) {
         const minute = snapMinutes(minuteAt(column, event.clientY));
-        openQuick({ date: column.dataset.date, start: minute, end: Math.min(1440, minute + 60) });
+        await openQuick({ date: column.dataset.date, start: minute, end: Math.min(1440, minute + 60) });
         return;
     }
     const cell = event.target.closest?.("[data-mcell]");
@@ -2450,12 +2452,18 @@ function onDocumentKey(event) {
     onKeyDown(event);
 }
 document.addEventListener("keydown", onDocumentKey);
-// 就地新建时点了别处 = 放弃这一条（Outlook 的行为）。放在 click 冒泡阶段，
-// 让目标自己的动作先跑完，再收掉输入框，避免 pointerdown 期重绘把点击目标抽走。
+// 就地新建时点别处＝把已打好的名字落盘（用户要求：别当误触丢草稿）；
+// 名字为空无可保存＝收起；菜单/撤销条等瞬态面上的点击不打断新建。
+// 放在 click 冒泡阶段，让目标自己的动作先跑完，再收输入框，避免 pointerdown 期重绘把点击目标抽走。
 function onDocumentClick(event) {
     if (!state.quick || modalEl) return;
+    const path = event.composedPath();
+    if (path.includes(toastHost) || path.includes(menuLayer)) return;
     if (event.target.closest?.(".ps-quick")) return;
-    closeQuick();
+    const input = root.querySelector("[data-quick-title]");
+    const title = (input?.value ?? state.quick.title).trim();
+    if (title) saveQuick();
+    else closeQuick();
 }
 document.addEventListener("click", onDocumentClick);
 // peek 外点收起（Outlook）。点另一个任务表面＝换选中，不算「外点」；
